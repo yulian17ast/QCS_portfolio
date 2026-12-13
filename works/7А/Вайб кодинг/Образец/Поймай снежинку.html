@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поймай снежинку</title>
+<style>
+  body { margin: 0; background: #0b1d33; color: #fff; font-family: Arial, sans-serif; text-align: center; overflow: hidden; }
+  #hud { font-size: 22px; padding: 10px; }
+  canvas { background: linear-gradient(#0b1d33, #2c5f8f); border-radius: 12px; touch-action: none; }
+  button { font-size: 18px; padding: 10px 22px; border: 0; border-radius: 10px; background: #f5a800; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="hud">Очки: <b id="score">0</b> · Время: <b id="time">30</b></div>
+<canvas id="c" width="480" height="360"></canvas>
+<p id="msg"><button onclick="start()">Начать игру</button></p>
+<script>
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let basket, flakes, score, timeLeft, timer, running = false;
+const keys = {};
+
+// Управление: стрелки и мышь
+addEventListener("keydown", e => keys[e.key] = true);
+addEventListener("keyup", e => keys[e.key] = false);
+cv.addEventListener("mousemove", e => { basket.x = e.offsetX * cv.width / cv.clientWidth - basket.w / 2; });
+
+function start() {
+  basket = { x: 200, y: 330, w: 80, h: 16 };
+  flakes = []; score = 0; timeLeft = 30; running = true;
+  document.getElementById("msg").innerHTML = "";
+  clearInterval(timer);
+  timer = setInterval(() => { timeLeft--; if (timeLeft <= 0) stop(); }, 1000);
+  loop();
+}
+
+function stop() {
+  running = false; clearInterval(timer);
+  document.getElementById("msg").innerHTML = "Ты поймал " + score + " снежинок! <button onclick='start()'>Играть снова</button>";
+}
+
+function loop() {
+  if (!running) return;
+  // новая снежинка
+  if (Math.random() < 0.05) flakes.push({ x: Math.random() * 460 + 10, y: -10, s: 1.5 + Math.random() * 2 });
+  if (keys.ArrowLeft) basket.x -= 7;
+  if (keys.ArrowRight) basket.x += 7;
+  basket.x = Math.max(0, Math.min(cv.width - basket.w, basket.x));
+
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.fillStyle = "#f5a800";
+  ctx.fillRect(basket.x, basket.y, basket.w, basket.h);   // корзинка
+
+  ctx.font = "22px Arial";
+  for (const f of flakes) {
+    f.y += f.s;
+    ctx.fillText("❄", f.x, f.y);
+    // поймали?
+    if (f.y > basket.y && f.x > basket.x - 10 && f.x < basket.x + basket.w) { f.caught = true; score++; }
+  }
+  flakes = flakes.filter(f => !f.caught && f.y < cv.height + 20);
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = timeLeft;
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

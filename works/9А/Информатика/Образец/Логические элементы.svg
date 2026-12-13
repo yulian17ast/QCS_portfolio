@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260" font-family="Arial">
+<rect width="720" height="260" fill="#ffffff"/>
+<text x="360" y="32" font-size="22" text-anchor="middle" fill="#2c5f8f" font-weight="bold">Логические элементы</text>
+<g transform="translate(40,70)"><line x1="0" y1="30" x2="40" y2="30" stroke="#1d2433" stroke-width="3"/><line x1="0" y1="70" x2="40" y2="70" stroke="#1d2433" stroke-width="3"/>
+<path d="M40 10 H90 A40 40 0 0 1 90 90 H40 Z" fill="#e3edf7" stroke="#1d2433" stroke-width="3"/><line x1="130" y1="50" x2="170" y2="50" stroke="#1d2433" stroke-width="3"/>
+<text x="85" y="56" font-size="18" text-anchor="middle">&amp;</text><text x="85" y="130" font-size="18" text-anchor="middle" font-weight="bold">И (AND)</text><text x="85" y="155" font-size="14" text-anchor="middle" fill="#6b7489">1, только если оба входа = 1</text></g>
+<g transform="translate(275,70)"><line x1="0" y1="30" x2="45" y2="30" stroke="#1d2433" stroke-width="3"/><line x1="0" y1="70" x2="45" y2="70" stroke="#1d2433" stroke-width="3"/>
+<path d="M30 10 Q60 50 30 90 Q110 90 140 50 Q110 10 30 10 Z" fill="#fff4e0" stroke="#1d2433" stroke-width="3"/><line x1="140" y1="50" x2="175" y2="50" stroke="#1d2433" stroke-width="3"/>
+<text x="85" y="56" font-size="18" text-anchor="middle">1</text><text x="85" y="130" font-size="18" text-anchor="middle" font-weight="bold">ИЛИ (OR)</text><text x="85" y="155" font-size="14" text-anchor="middle" fill="#6b7489">1, если хотя бы один вход = 1</text></g>
+<g transform="translate(520,70)"><line x1="0" y1="50" x2="40" y2="50" stroke="#1d2433" stroke-width="3"/>
+<path d="M40 15 L110 50 L40 85 Z" fill="#fde8ec" stroke="#1d2433" stroke-width="3"/><circle cx="118" cy="50" r="8" fill="#fff" stroke="#1d2433" stroke-width="3"/><line x1="126" y1="50" x2="160" y2="50" stroke="#1d2433" stroke-width="3"/>
+<text x="80" y="130" font-size="18" text-anchor="middle" font-weight="bold">НЕ (NOT)</text><text x="80" y="155" font-size="14" text-anchor="middle" fill="#6b7489">меняет 0 на 1 и 1 на 0</text></g>
+</svg>
